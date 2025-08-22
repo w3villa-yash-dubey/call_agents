@@ -1,0 +1,23 @@
+# api_key: devkey
+# api_secret: abcdefghijklmnopqrstuvwxyz123456
+# ws_url: ws://localhost:7880
+
+api_key: APIEtg4BWtbYzWg
+api_secret: DHFDG6lyfkIqcGhS4OgNTBXee5tyy8eeGw7OsjWdk4MG
+ws_url: wss://livestore.ai/livekit/
+redis:
+  address: localhost:6379
+sip_port: 5060
+rtp_port: 10000-20000
+use_external_ip: true
+logging:
+  level: debug
+
+# Ingress mapping (the critical bit):
+routes:
+  # Twilio will dial sip:livekit@<your-public-host>:5060
+  - sip_user: livekit
+    sip_password: test123           # optional if you want auth (see Twilio side)
+    room: voice-agent-room          # the LiveKit room to join
+    participant_name: "Caller"      # how the PSTN leg shows up in the room
+    codecs: [pcmu, pcma, opus]
